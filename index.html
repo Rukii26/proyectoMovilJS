@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteStore</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="./img/manzana.png" type="image/x-icon">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img class="manzana" src="./img/manzana.png" alt="">
+            <img class="icono" src="./img/logo.png" alt="">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#iphones">Productos</a></li>
+                <li><a href="#sobreNosotros">Sobre Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="primeraSeccion">
+        <div class="parteIzquierda">
+            <h1>Menos ruido. Más potencia.</h1>
+            <p>Descubre el iPhone perfecto para ti. Rendimiento, diseño y potencia en cada detalle.</p>
+            <button>Compra ya</button>
+        </div>
+        <div class="parteDerecha"></div>
+    </section>
+
+    <section id="iphones" class="segundaSeccion">
+        <h2>Nuestros iPhone</h2>
+
+        <div class="contenedorCards">
+
+            <!-- CARDS -->
+            <div class="card" data-name="iPhone 13" data-price="599" data-chip="A15" data-camera="12MP" data-battery="19h">
+                <img src="./img/iphone.png">
+                <h3>iPhone 13</h3>
+                <p>Potente, eficiente y con gran autonomía.</p>
+                <span>Desde 599€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone 14" data-price="699" data-chip="A15" data-camera="12MP" data-battery="20h">
+                <img src="./img/iphone14.png">
+                <h3>iPhone 14</h3>
+                <p>Rendimiento equilibrado.</p>
+                <span>Desde 699€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone 15" data-price="859" data-chip="A16" data-camera="48MP" data-battery="22h">
+                <img src="./img/iphone15.webp">
+                <h3>iPhone 15</h3>
+                <p>USB-C y más potencia.</p>
+                <span>Desde 859€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone 15 Pro" data-price="1099" data-chip="A17 Pro" data-camera="48MP" data-battery="23h">
+                <img src="./img/iphone15pro.png">
+                <h3>iPhone 15 Pro</h3>
+                <p>Máximo rendimiento.</p>
+                <span>Desde 1099€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone 12" data-price="499" data-chip="A14" data-camera="12MP" data-battery="17h">
+                <img src="./img/iphone12.webp">
+                <h3>iPhone 12</h3>
+                <p>Buen equilibrio.</p>
+                <span>Desde 499€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone 13 Pro" data-price="799" data-chip="A15" data-camera="12MP Pro" data-battery="22h">
+                <img src="./img/iphone13pro.png">
+                <h3>iPhone 13 Pro</h3>
+                <p>Fotografía avanzada.</p>
+                <span>Desde 799€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone 14 Pro" data-price="999" data-chip="A16" data-camera="48MP" data-battery="23h">
+                <img src="./img/iphone14pro.png">
+                <h3>iPhone 14 Pro</h3>
+                <p>Dynamic Island.</p>
+                <span>Desde 999€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+            <div class="card" data-name="iPhone SE" data-price="429" data-chip="A15" data-camera="12MP" data-battery="15h">
+                <img src="./img/iphonese.png">
+                <h3>iPhone SE</h3>
+                <p>Más accesible.</p>
+                <span>Desde 429€</span>
+                <div class="botones">
+                    <button>Ver más</button>
+                    <button class="comparar">Comparar</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="modalComparar" class="modal">
+        <div class="modalContenido">
+            <h2>Comparación</h2>
+            <div id="comparacion"></div>
+            <button onclick="cerrarModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="modalDetalle" class="modal">
+        <div class="modalContenido modalDetalle">
+            
+            <div class="detalleIzquierda">
+                <img id="detalleImg" src="" alt="">
+            </div>
+
+            <div class="detalleDerecha">
+                <h2 id="detalleNombre"></h2>
+                <p><strong>Precio:</strong> <span id="detallePrecio"></span>€</p>
+                <p><strong>Chip:</strong> <span id="detalleChip"></span></p>
+                <p><strong>Cámara:</strong> <span id="detalleCamara"></span></p>
+                <p><strong>Batería:</strong> <span id="detalleBateria"></span></p>
+
+                <button onclick="cerrarDetalle()">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <section id="sobreNosotros" class="terceraSeccion">
+        <div class="aboutContainer">
+
+            <div class="aboutTexto">
+                <h2>Byte Store</h2>
+                <p>
+                    En Byte Store creemos que la tecnología debe ser clara, potente y accesible. 
+                    Seleccionamos dispositivos que combinan rendimiento, diseño y fiabilidad para el día a día.
+                </p>
+
+                <p>
+                    No vendemos solo teléfonos: ayudamos a elegir la herramienta adecuada para cada persona.
+                    Sin ruido. Sin complicaciones. Solo lo esencial.
+                </p>
+
+                <div class="aboutStats">
+                    <div>
+                        <h3>+50</h3>
+                        <p>Modelos analizados</p>
+                    </div>
+                    <div>
+                        <h3>100%</h3>
+                        <p>Enfoque transparente</p>
+                    </div>
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Información disponible</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="./js/app.js"></script>
+
+    <footer id="contacto" class="footer">
+        <div class="footerContainer">
+
+            <div class="footerInfo">
+                <h2>Byte Store        <img class="manzana" src="./img/manzana.png" alt=""> </h2>
+                
+                <p>Tecnología clara, potente y sin ruido.</p>
+
+                <div class="footerMeta">
+                    <p>📍 Ceuta, España</p>
+                    <p>✉️ contacto@bytestore.com</p>
+                </div>
+            </div>
+
+            <div class="footerForm">
+                <h3>Contacto</h3>
+
+                <form>
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Mensaje" required></textarea>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footerBottom">
+            <p>© 2026 Byte Store. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
